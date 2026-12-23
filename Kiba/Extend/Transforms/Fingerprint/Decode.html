@@ -104,57 +104,78 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p>Decodes a fingerprint string and expands it into its source fields
+    
+  <div class="note notetag">
+    <strong>Note:</strong>
+    <div class='inline'><p>Some edge case tests focused on the technical implementation
+remain in a separate spec file for this transform.</p>
+</div>
+  </div>
+
+<p>Decodes a fingerprint string and expands it into its source fields
 See <span class='object_link'><a href="Add.html" title="Kiba::Extend::Transforms::Fingerprint::Add (class)">Add</a></span> for how the :fp field
   in the examples below was derived.</p>
-
-<h1 id="examples">Examples</h1>
-
-<p>Input table:</p>
-
-<pre class="code ruby"><code class="ruby">| a   | b   | c   | d    | e | fp                               |
-|-----+-----+-----+------+---+----------------------------------|
-| ant | bee | nil | deer |   | YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5 |
-</code></pre>
-
-<p>Used in pipeline as:</p>
-
-<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_transform'>transform</span> <span class='const'><span class='object_link'><a href="../Fingerprint.html" title="Kiba::Extend::Transforms::Fingerprint (module)">Fingerprint</a></span></span><span class='op'>::</span><span class='const'>Decode</span><span class='comma'>,</span>
-  <span class='label'>fingerprint:</span> <span class='symbol'>:fp</span><span class='comma'>,</span>
-  <span class='label'>source_fields:</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>b</span><span class='words_sep'> </span><span class='tstring_content'>c</span><span class='words_sep'> </span><span class='tstring_content'>d</span><span class='words_sep'> </span><span class='tstring_content'>e</span><span class='tstring_end'>]</span></span><span class='comma'>,</span>
-  <span class='label'>delim:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>;;;</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
-  <span class='label'>prefix:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>fp</span><span class='tstring_end'>&#39;</span></span>
-</code></pre>
-
-<p>Results in:</p>
-
-<pre class="code ruby"><code class="ruby">| a   | b   | c   | d    | e | fp                               | fp_b | fp_c | fp_d | fp_e |
-|-----+-----+-----+------+---+----------------------------------+------+------+------+------|
-| ant | bee | nil | deer |   | YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5 | bee  | nil  | deer |      |
-</code></pre>
-
-<p>Used in pipeline as:</p>
-
-<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_transform'>transform</span> <span class='const'><span class='object_link'><a href="../Fingerprint.html" title="Kiba::Extend::Transforms::Fingerprint (module)">Fingerprint</a></span></span><span class='op'>::</span><span class='const'>Decode</span><span class='comma'>,</span>
-  <span class='label'>fingerprint:</span> <span class='symbol'>:fp</span><span class='comma'>,</span>
-  <span class='label'>source_fields:</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>b</span><span class='words_sep'> </span><span class='tstring_content'>c</span><span class='words_sep'> </span><span class='tstring_content'>d</span><span class='words_sep'> </span><span class='tstring_content'>e</span><span class='tstring_end'>]</span></span><span class='comma'>,</span>
-  <span class='label'>delim:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>;;;</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
-  <span class='label'>prefix:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>fp</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span>
-  <span class='label'>delete_fp:</span> <span class='kw'>true</span>
-</code></pre>
-
-<p>Results in:</p>
-
-<pre class="code ruby"><code class="ruby">| a   | b   | c   | d    | e | fp_b | fp_c | fp_d | fp_e |
-|-----+-----+-----+------+---+------+------+------+------|
-| ant | bee | nil | deer |   | bee  | nil  | deer |      |
-</code></pre>
 
 
   </div>
 </div>
 <div class="tags">
   
+  <div class="examples">
+    <h4 class="tag_title">Examples:</h4>
+    
+      
+        <h5 class="example_title"><div class='inline'><p>With defaults</p>
+</div></h5>
+      
+      <pre class="example code"><code><span class='comment'># Used in pipeline as:
+</span><span class='comment'># transform Fingerprint::Decode,
+</span><span class='comment'>#   fingerprint: :fp,
+</span><span class='comment'>#   source_fields: %i[b c d e],
+</span><span class='comment'>#   delim: &quot;;;;&quot;
+</span><span class='id identifier rubyid_xform'>xform</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../Fingerprint.html" title="Kiba::Extend::Transforms::Fingerprint (module)">Fingerprint</a></span></span><span class='op'>::</span><span class='const'>Decode</span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Kiba::Extend::Transforms::Fingerprint::Decode#initialize (method)">new</a></span></span><span class='lparen'>(</span>
+  <span class='label'>fingerprint:</span> <span class='symbol'>:fp</span><span class='comma'>,</span> <span class='label'>source_fields:</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>b</span><span class='words_sep'> </span><span class='tstring_content'>c</span><span class='words_sep'> </span><span class='tstring_content'>d</span><span class='words_sep'> </span><span class='tstring_content'>e</span><span class='tstring_end'>]</span></span><span class='comma'>,</span> <span class='label'>delim:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>;;;</span><span class='tstring_end'>&quot;</span></span>
+<span class='rparen'>)</span>
+<span class='id identifier rubyid_input'>input</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+  <span class='lbrace'>{</span><span class='label'>a:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>ant</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>b:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>bee</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>c:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>d:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>deer</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>e:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
+   <span class='label'>fp:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5</span><span class='tstring_end'>&quot;</span></span><span class='rbrace'>}</span>
+<span class='rbracket'>]</span>
+<span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../../../../Kiba.html" title="Kiba (module)">Kiba</a></span></span><span class='op'>::</span><span class='const'>StreamingRunner</span><span class='period'>.</span><span class='id identifier rubyid_transform_stream'>transform_stream</span><span class='lparen'>(</span><span class='id identifier rubyid_input'>input</span><span class='comma'>,</span> <span class='id identifier rubyid_xform'>xform</span><span class='rparen'>)</span>
+  <span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_row'>row</span><span class='op'>|</span> <span class='id identifier rubyid_row'>row</span> <span class='rbrace'>}</span>
+<span class='id identifier rubyid_expected'>expected</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+  <span class='lbrace'>{</span><span class='label'>a:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>ant</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>b:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>bee</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>c:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>d:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>deer</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>e:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
+   <span class='label'>fp:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
+   <span class='label'>fp_b:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>bee</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>fp_c:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>fp_d:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>deer</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>fp_e:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='rbrace'>}</span>
+<span class='rbracket'>]</span>
+<span class='id identifier rubyid_expect'>expect</span><span class='lparen'>(</span><span class='id identifier rubyid_result'>result</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to'>to</span> <span class='id identifier rubyid_eq'>eq</span><span class='lparen'>(</span><span class='id identifier rubyid_expected'>expected</span><span class='rparen'>)</span></code></pre>
+    
+      
+        <h5 class="example_title"><div class='inline'><p>With delete_fp == true and prefix == nil</p>
+</div></h5>
+      
+      <pre class="example code"><code><span class='comment'># Used in pipeline as:
+</span><span class='comment'># transform Fingerprint::Decode,
+</span><span class='comment'>#   fingerprint: :fp,
+</span><span class='comment'>#   source_fields: %i[b c d e],
+</span><span class='comment'>#   delim: &quot;;;;&quot;,
+</span><span class='comment'>#   prefix: nil,
+</span><span class='comment'>#   delete_fp: true
+</span><span class='id identifier rubyid_xform'>xform</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../Fingerprint.html" title="Kiba::Extend::Transforms::Fingerprint (module)">Fingerprint</a></span></span><span class='op'>::</span><span class='const'>Decode</span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Kiba::Extend::Transforms::Fingerprint::Decode#initialize (method)">new</a></span></span><span class='lparen'>(</span>
+  <span class='label'>fingerprint:</span> <span class='symbol'>:fp</span><span class='comma'>,</span> <span class='label'>source_fields:</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>b</span><span class='words_sep'> </span><span class='tstring_content'>c</span><span class='words_sep'> </span><span class='tstring_content'>d</span><span class='words_sep'> </span><span class='tstring_content'>e</span><span class='tstring_end'>]</span></span><span class='comma'>,</span> <span class='label'>delim:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>;;;</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
+  <span class='label'>prefix:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>delete_fp:</span> <span class='kw'>true</span>
+<span class='rparen'>)</span>
+<span class='id identifier rubyid_input'>input</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+  <span class='lbrace'>{</span><span class='label'>fp:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5</span><span class='tstring_end'>&quot;</span></span><span class='rbrace'>}</span>
+<span class='rbracket'>]</span>
+<span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../../../../Kiba.html" title="Kiba (module)">Kiba</a></span></span><span class='op'>::</span><span class='const'>StreamingRunner</span><span class='period'>.</span><span class='id identifier rubyid_transform_stream'>transform_stream</span><span class='lparen'>(</span><span class='id identifier rubyid_input'>input</span><span class='comma'>,</span> <span class='id identifier rubyid_xform'>xform</span><span class='rparen'>)</span>
+  <span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_row'>row</span><span class='op'>|</span> <span class='id identifier rubyid_row'>row</span> <span class='rbrace'>}</span>
+<span class='id identifier rubyid_expected'>expected</span> <span class='op'>=</span> <span class='lbracket'>[</span>
+  <span class='lbrace'>{</span><span class='label'>b:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>bee</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>c:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>d:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>deer</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>e:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='rbrace'>}</span>
+<span class='rbracket'>]</span>
+<span class='id identifier rubyid_expect'>expect</span><span class='lparen'>(</span><span class='id identifier rubyid_result'>result</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to'>to</span> <span class='id identifier rubyid_eq'>eq</span><span class='lparen'>(</span><span class='id identifier rubyid_expected'>expected</span><span class='rparen'>)</span></code></pre>
+    
+  </div>
+
 <p class="tag_title">Since:</p>
 <ul class="since">
   
@@ -372,22 +393,22 @@ field</p>
       <pre class="lines">
 
 
+70
+71
+72
+73
+74
+75
 76
 77
 78
 79
 80
 81
-82
-83
-84
-85
-86
-87
-88</pre>
+82</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kiba/extend/transforms/fingerprint/decode.rb', line 76</span>
+      <pre class="code"><span class="info file"># File 'lib/kiba/extend/transforms/fingerprint/decode.rb', line 70</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>fingerprint:</span><span class='comma'>,</span> <span class='label'>source_fields:</span><span class='comma'>,</span> <span class='label'>delim:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>␟</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>prefix:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>fp</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
   <span class='label'>delete_fp:</span> <span class='kw'>false</span><span class='rparen'>)</span>
@@ -398,7 +419,7 @@ field</p>
   <span class='ivar'>@delete</span> <span class='op'>=</span> <span class='id identifier rubyid_delete_fp'>delete_fp</span>
   <span class='ivar'>@num_fields</span> <span class='op'>=</span> <span class='id identifier rubyid_source_fields'>source_fields</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>
   <span class='ivar'>@target_fields</span> <span class='op'>=</span> <span class='id identifier rubyid_source_fields'>source_fields</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_field'>field</span><span class='op'>|</span>
-    <span class='symbol'>:&quot;#{</span><span class='id identifier rubyid_prefix'>prefix</span><span class='embexpr_end'>}</span><span class='tstring_content'>_</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_field'>field</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span>
+    <span class='id identifier rubyid_prefix'>prefix</span> <span class='op'>?</span> <span class='symbol'>:&quot;#{</span><span class='id identifier rubyid_prefix'>prefix</span><span class='embexpr_end'>}</span><span class='tstring_content'>_</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_field'>field</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='op'>:</span> <span class='id identifier rubyid_field'>field</span>
   <span class='kw'>end</span>
   <span class='ivar'>@row_ct</span> <span class='op'>=</span> <span class='int'>0</span>
 <span class='kw'>end</span></pre>
@@ -469,6 +490,12 @@ field</p>
       <pre class="lines">
 
 
+85
+86
+87
+88
+89
+90
 91
 92
 93
@@ -480,16 +507,10 @@ field</p>
 99
 100
 101
-102
-103
-104
-105
-106
-107
-108</pre>
+102</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kiba/extend/transforms/fingerprint/decode.rb', line 91</span>
+      <pre class="code"><span class="info file"># File 'lib/kiba/extend/transforms/fingerprint/decode.rb', line 85</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_process'>process</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='rparen'>)</span>
   <span class='ivar'>@row_ct</span> <span class='op'>+=</span> <span class='int'>1</span>
@@ -519,9 +540,9 @@ field</p>
 </div>
 
       <div id="footer">
-  Generated on Tue Nov  3 17:09:35 2026 by
+  Generated on Wed Dec 23 20:48:23 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-3.4.12).
+  0.9.47 (ruby-3.4.13).
 </div>
 
     </div>
