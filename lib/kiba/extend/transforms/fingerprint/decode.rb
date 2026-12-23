@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-# rubocop:todo Layout/LineLength
-
 require "base64"
 
 module Kiba
@@ -13,54 +11,50 @@ module Kiba
         #
         # See {Kiba::Extend::Transforms::Fingerprint::Add} for how the :fp field
         #   in the examples below was derived.
-        #
-        # # Examples
-        #
-        # Input table:
-        #
-        # ~~~
-        # | a   | b   | c   | d    | e | fp                               |
-        # |-----+-----+-----+------+---+----------------------------------|
-        # | ant | bee | nil | deer |   | YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5 |
-        # ~~~
-        #
-        # Used in pipeline as:
-        #
-        # ~~~
-        # transform Fingerprint::Decode,
-        #   fingerprint: :fp,
-        #   source_fields: %i[b c d e],
-        #   delim: ';;;',
-        #   prefix: 'fp'
-        # ~~~
-        #
-        # Results in:
-        #
-        # ~~~
-        # | a   | b   | c   | d    | e | fp                               | fp_b | fp_c | fp_d | fp_e |
-        # |-----+-----+-----+------+---+----------------------------------+------+------+------+------|
-        # | ant | bee | nil | deer |   | YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5 | bee  | nil  | deer |      |
-        # ~~~
-        #
-        # Used in pipeline as:
-        #
-        # ~~~
-        # transform Fingerprint::Decode,
-        #   fingerprint: :fp,
-        #   source_fields: %i[b c d e],
-        #   delim: ';;;',
-        #   prefix: 'fp',
-        #   delete_fp: true
-        # ~~~
-        #
-        # Results in:
-        #
-        # ~~~
-        # | a   | b   | c   | d    | e | fp_b | fp_c | fp_d | fp_e |
-        # |-----+-----+-----+------+---+------+------+------+------|
-        # | ant | bee | nil | deer |   | bee  | nil  | deer |      |
-        # ~~~
-        #
+        # @example With defaults
+        #   # Used in pipeline as:
+        #   # transform Fingerprint::Decode,
+        #   #   fingerprint: :fp,
+        #   #   source_fields: %i[b c d e],
+        #   #   delim: ";;;"
+        #   xform = Fingerprint::Decode.new(
+        #     fingerprint: :fp, source_fields: %i[b c d e], delim: ";;;"
+        #   )
+        #   input = [
+        #     {a: "ant", b: "bee", c: nil, d: "deer", e: "",
+        #      fp: "YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5"}
+        #   ]
+        #   result = Kiba::StreamingRunner.transform_stream(input, xform)
+        #     .map { |row| row }
+        #   expected = [
+        #     {a: "ant", b: "bee", c: nil, d: "deer", e: "",
+        #      fp: "YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5",
+        #      fp_b: "bee", fp_c: nil, fp_d: "deer", fp_e: ""}
+        #   ]
+        #   expect(result).to eq(expected)
+        # @example With delete_fp == true and prefix == nil
+        #   # Used in pipeline as:
+        #   # transform Fingerprint::Decode,
+        #   #   fingerprint: :fp,
+        #   #   source_fields: %i[b c d e],
+        #   #   delim: ";;;",
+        #   #   prefix: nil,
+        #   #   delete_fp: true
+        #   xform = Fingerprint::Decode.new(
+        #     fingerprint: :fp, source_fields: %i[b c d e], delim: ";;;",
+        #     prefix: nil, delete_fp: true
+        #   )
+        #   input = [
+        #     {fp: "YmVlOzs7bmlsOzs7ZGVlcjs7O2VtcHR5"}
+        #   ]
+        #   result = Kiba::StreamingRunner.transform_stream(input, xform)
+        #     .map { |row| row }
+        #   expected = [
+        #     {b: "bee", c: nil, d: "deer", e: ""}
+        #   ]
+        #   expect(result).to eq(expected)
+        # @note Some edge case tests focused on the technical implementation
+        #   remain in a separate spec file for this transform.
         class Decode
           # @param fingerprint [Symbol] the name of the field containing
           #   fingerprint values
@@ -146,4 +140,3 @@ module Kiba
     end
   end
 end
-# rubocop:enable Layout/LineLength
