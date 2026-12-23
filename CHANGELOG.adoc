@@ -83,6 +83,8 @@ https://github.com/lyrasis/kiba-extend/pull/292[PR#292]
 https://github.com/lyrasis/kiba-extend/pull/293[PR#293]
 * Handle sort of non-string "numeric" values in `Sort::ByFieldValue`.
 https://github.com/lyrasis/kiba-extend/pull/294[PR#294]
+* When https://lyrasis.github.io/kiba-extend/Kiba/Extend/Transforms/Fingerprint/Decode.html[Fingerprint::Decode] transform is given `prefix: nil`, do not prepend `_` to target fields
+https://github.com/lyrasis/kiba-extend/pull/295[PR#295]
 
 === Changed
 
